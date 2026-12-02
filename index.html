@@ -435,7 +435,6 @@
           <button id="detail-prev-img-btn" type="button" aria-label="Foto anterior" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow flex items-center justify-center transition-colors">←</button>
           <button id="detail-next-img-btn" type="button" aria-label="Foto siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow flex items-center justify-center transition-colors">→</button>
           <span id="detail-img-counter" class="absolute bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-950/75 text-white text-[11px] font-semibold">1 / 1</span>
-
         </div>
         <div class="p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-5">
           <div>
@@ -563,8 +562,9 @@
                     <option value="unisex">Unisex</option><option value="male">Masculino</option><option value="female">Femenino</option>
                   </select>
                 </div>
-                <div class="flex items-end pb-1">
+                <div class="flex flex-wrap items-end gap-4 pb-1">
                   <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer"><input id="admin-prod-essential" type="checkbox" class="rounded border-white/20" /><span>Incluir en Colección</span></label>
+                  <label class="inline-flex items-center gap-2 text-xs font-bold text-rose-300 cursor-pointer"><input id="admin-prod-soldout" type="checkbox" class="rounded border-white/20 accent-rose-500" /><span>Agotado</span></label>
                 </div>
               </div>
               <div class="space-y-3">
@@ -1101,7 +1101,7 @@
         const extraScale = (cz - 1) * 100;
         const imgFit = product.normalSize ? 'contain' : 'cover';
         const imgStyle = `object-fit:${imgFit}; object-position:${cx}% ${cy}%; width:${100 + extraScale}%; height:${100 + extraScale}%; max-width:none; margin-left:${-(extraScale * (cx / 100))}%; margin-top:${-(extraScale * (cy / 100))}%;`;
-        return `<article class="rounded-[18px] sm:rounded-[22px] bg-white border border-slate-200/90 p-2.5 sm:p-3.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-2 sm:gap-2.5"><div class="space-y-2 sm:space-y-2.5"><div class="flex items-center justify-between gap-1.5"><span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sand text-slate-700 truncate">${catLabel}</span></div><div class="relative aspect-[4/4] sm:aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100"><img src="${product.image}" alt="${product.name}" style="${imgStyle}" class="w-full h-full hover:scale-105 transition-transform duration-300" /><button type="button" data-eye-id="${product.id}" aria-label="Ver detalle de ${product.name}" title="Ver producto" class="product-eye-btn absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/60 bg-white/90 hover:bg-white text-slate-800 shadow-sm flex items-center justify-center transition-colors"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg></button><button type="button" data-wish-id="${product.id}" aria-label="Guardar ${product.name} en favoritos" class="product-wish-btn absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full border ${isFav ? 'border-rose-200 bg-rose-50 text-rose-500' : 'border-white/60 bg-white/90 text-slate-500 hover:text-rose-500'} shadow-sm flex items-center justify-center transition-colors"><span class="text-[11px] sm:text-xs leading-none">${isFav ? '♥' : '♡'}</span></button></div><h3 class="text-[11px] sm:text-xs lg:text-sm font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2rem] sm:min-h-[2.2rem]">${product.name}</h3></div><div class="pt-0.5"><button type="button" data-add-cart-id="${product.id}" class="product-add-btn w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-[#991b2b] hover:bg-[#7f1624] text-white text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition-colors"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span>${formatPrice(product.price)}</span></button></div></article>`;
+        return `<article class="rounded-[18px] sm:rounded-[22px] bg-white border border-slate-200/90 p-2.5 sm:p-3.5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-2 sm:gap-2.5"><div class="space-y-2 sm:space-y-2.5"><div class="flex items-center justify-between gap-1.5"><span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sand text-slate-700 truncate">${catLabel}</span></div><div class="relative aspect-[4/4] sm:aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100"><img src="${product.image}" alt="${product.name}" style="${imgStyle}" class="w-full h-full hover:scale-105 transition-transform duration-300" /><button type="button" data-eye-id="${product.id}" aria-label="Ver detalle de ${product.name}" title="Ver producto" class="product-eye-btn absolute top-1.5 left-1.5 sm:top-2 sm:left-2 z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-white/60 bg-white/90 hover:bg-white text-slate-800 shadow-sm flex items-center justify-center transition-colors"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg></button><button type="button" data-wish-id="${product.id}" aria-label="Guardar ${product.name} en favoritos" class="product-wish-btn absolute top-1.5 right-1.5 sm:top-2 sm:right-2 z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full border ${isFav ? 'border-rose-200 bg-rose-50 text-rose-500' : 'border-white/60 bg-white/90 text-slate-500 hover:text-rose-500'} shadow-sm flex items-center justify-center transition-colors"><span class="text-[11px] sm:text-xs leading-none">${isFav ? '♥' : '♡'}</span></button></div><h3 class="text-[11px] sm:text-xs lg:text-sm font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2rem] sm:min-h-[2.2rem]">${product.name}</h3></div><div class="pt-0.5">${product.soldOut ? `<button type="button" disabled class="w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-slate-300 text-slate-600 text-[11px] sm:text-xs font-extrabold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-not-allowed"><span>Agotado</span></button>` : `<button type="button" data-add-cart-id="${product.id}" class="product-add-btn w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-xl bg-[#991b2b] hover:bg-[#7f1624] text-white text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition-colors"><svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><span>${formatPrice(product.price)}</span></button>`}</div></article>`;
       }
       function bindProductCardEvents(container) {
         if (!container) return;
@@ -1176,6 +1176,7 @@
       function addToCart(productId, shouldOpenDrawer = false) {
         const prod = PRODUCTS.find((p) => p.id === productId);
         if (!prod) return;
+        if (prod.soldOut) { showToast(`"${prod.name}" está agotado`); return; }
         const existing = state.cart.find((item) => item.id === productId);
         if (existing) existing.qty += 1; else state.cart.push({ id: productId, qty: 1 });
         renderCart(); savePersistedState(); showToast(`Agregaste "${prod.name}" al carrito`);
@@ -1271,6 +1272,13 @@
         if (dom.detailProdGender) dom.detailProdGender.textContent = `Género: ${product.gender === 'male' ? 'Masculino' : product.gender === 'female' ? 'Femenino' : 'Unisex'}`;
         if (dom.detailProdPrice) dom.detailProdPrice.textContent = formatPrice(product.price);
         if (dom.detailProdDesc) dom.detailProdDesc.textContent = product.description || 'Prenda seleccionada de nuestra colección actual.';
+        if (dom.detailAddCartBtn) {
+          dom.detailAddCartBtn.disabled = Boolean(product.soldOut);
+          dom.detailAddCartBtn.textContent = product.soldOut ? 'Agotado' : 'Agregar al Carrito';
+          dom.detailAddCartBtn.className = product.soldOut
+            ? 'flex-1 py-3 px-5 rounded-full bg-slate-300 text-slate-600 text-xs font-bold uppercase tracking-wider cursor-not-allowed'
+            : 'flex-1 py-3 px-5 rounded-full bg-slateheroDark hover:bg-slate-950 text-white text-xs font-bold uppercase tracking-wider transition-colors';
+        }
         renderDetailMedia(); dom.detailModal?.classList.remove('hidden');
       }
       function closeProductDetail() {
@@ -1406,6 +1414,8 @@
         if (dom.adminProdDesc) dom.adminProdDesc.value = '';
         const essCheckbox = document.getElementById('admin-prod-essential');
         if (essCheckbox) essCheckbox.checked = false;
+        const soldOutCheckbox = document.getElementById('admin-prod-soldout');
+        if (soldOutCheckbox) soldOutCheckbox.checked = false;
         draftCatCrop.cropX = 50; draftCatCrop.cropY = 20; draftCatCrop.zoom = 1; draftCatCrop.normalSize = false;
         renderFrontPhotoPreview(dom.adminProdImage, dom.adminFrontPreviewBox, dom.adminFrontPhotoStatus, 'IMG'); renderCatalogExtraPreview();
       }
@@ -1432,6 +1442,8 @@
         if (dom.adminProdDesc) dom.adminProdDesc.value = prod.description || '';
         const essCheckbox = document.getElementById('admin-prod-essential');
         if (essCheckbox) essCheckbox.checked = Boolean(prod.essential);
+        const soldOutCheckbox = document.getElementById('admin-prod-soldout');
+        if (soldOutCheckbox) soldOutCheckbox.checked = Boolean(prod.soldOut);
         draftCatCrop.cropX = typeof prod.cropX === 'number' ? prod.cropX : 50; draftCatCrop.cropY = typeof prod.cropY === 'number' ? prod.cropY : 20; draftCatCrop.zoom = typeof prod.zoom === 'number' ? prod.zoom : 1; draftCatCrop.normalSize = Boolean(prod.normalSize);
         renderFrontPhotoPreview(dom.adminProdImage, dom.adminFrontPreviewBox, dom.adminFrontPhotoStatus, 'IMG'); renderCatalogExtraPreview(); dom.adminProdName?.focus();
       }
@@ -1441,7 +1453,7 @@
         let draggedIdx = null;
         dom.adminProductsList.innerHTML = PRODUCTS.map((p, index) => {
           const extraCount = Math.max(0, getProductGallery(p).length - 1);
-          return `<div draggable="true" data-drag-index="${index}" class="admin-cat-row flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slateheroDark text-white border border-white/10 transition-colors"><div class="flex items-center gap-2.5 min-w-0"><span title="Arrastrá para mover" class="cursor-grab active:cursor-grabbing text-slate-400 hover:text-white px-1 py-1 select-none font-bold text-base leading-none shrink-0">≡</span><img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded-lg object-cover object-top bg-slate-800 shrink-0" /><div class="min-w-0"><p class="text-xs sm:text-sm font-bold truncate">${p.name}</p><p class="text-[11px] text-slate-300 truncate">${CATEGORY_LABELS[p.category] || p.category} · ${formatPrice(p.price)}${extraCount > 0 ? `<span class="text-amber-300 ml-1">· ${extraCount} extra</span>` : ''}</p></div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-edit-id="${p.id}" title="Editar prenda" aria-label="Editar ${p.name}" class="admin-edit-prod-btn w-8 h-8 rounded-lg bg-white/10 hover:bg-amber-400/20 text-amber-300 flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button><button type="button" data-del-id="${p.id}" title="Eliminar prenda" aria-label="Eliminar ${p.name}" class="admin-del-prod-btn w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-500/25 text-rose-400 flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div></div>`;
+          return `<div draggable="true" data-drag-index="${index}" class="admin-cat-row flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slateheroDark text-white border border-white/10 transition-colors"><div class="flex items-center gap-2.5 min-w-0"><span title="Arrastrá para mover" class="cursor-grab active:cursor-grabbing text-slate-400 hover:text-white px-1 py-1 select-none font-bold text-base leading-none shrink-0">≡</span><img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded-lg object-cover object-top bg-slate-800 shrink-0" /><div class="min-w-0"><p class="text-xs sm:text-sm font-bold truncate">${p.name}</p><p class="text-[11px] text-slate-300 truncate">${CATEGORY_LABELS[p.category] || p.category} · ${formatPrice(p.price)}${extraCount > 0 ? `<span class="text-amber-300 ml-1">· ${extraCount} extra</span>` : ''}</p></div></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-soldout-id="${p.id}" class="admin-soldout-prod-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${p.soldOut ? 'bg-rose-500/25 text-rose-300 border border-rose-400/40' : 'bg-white/10 hover:bg-white/20 text-slate-300'}">${p.soldOut ? 'Agotado' : 'Disponible'}</button><button type="button" data-edit-id="${p.id}" title="Editar prenda" aria-label="Editar ${p.name}" class="admin-edit-prod-btn w-8 h-8 rounded-lg bg-white/10 hover:bg-amber-400/20 text-amber-300 flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg></button><button type="button" data-del-id="${p.id}" title="Eliminar prenda" aria-label="Eliminar ${p.name}" class="admin-del-prod-btn w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-500/25 text-rose-400 flex items-center justify-center transition-colors"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button></div></div>`;
         }).join('');
         dom.adminProductsList.querySelectorAll('.admin-cat-row').forEach((row) => {
           row.addEventListener('dragstart', () => { draggedIdx = Number(row.getAttribute('data-drag-index')); row.classList.add('opacity-50'); });
@@ -1455,6 +1467,13 @@
             draggedIdx = null;
           });
         });
+        dom.adminProductsList.querySelectorAll('.admin-soldout-prod-btn').forEach((btn) => btn.addEventListener('click', () => {
+          const prod = PRODUCTS.find((item) => item.id === Number(btn.getAttribute('data-soldout-id')));
+          if (!prod) return;
+          prod.soldOut = !prod.soldOut;
+          renderFullCatalog(); renderFilteredProducts(); renderAdminCatalogTab(); savePersistedState();
+          showToast(prod.soldOut ? `"${prod.name}" marcado como agotado` : `"${prod.name}" disponible nuevamente`);
+        }));
         dom.adminProductsList.querySelectorAll('.admin-edit-prod-btn').forEach((btn) => btn.addEventListener('click', () => startEditingProduct(Number(btn.getAttribute('data-edit-id')))));
         dom.adminProductsList.querySelectorAll('.admin-del-prod-btn').forEach((btn) => btn.addEventListener('click', () => {
           const id = Number(btn.getAttribute('data-del-id')), idx = PRODUCTS.findIndex((item) => item.id === id);
@@ -1619,7 +1638,7 @@
         dom.wishlistFilterBtn?.addEventListener('click', openWishlistDrawer);
         dom.wishlistCloseBtn?.addEventListener('click', closeWishlistDrawer);
         dom.wishlistBackdrop?.addEventListener('click', closeWishlistDrawer);
-        dom.wishlistMoveAllBtn?.addEventListener('click', () => { const ids = Array.from(state.wishlist); if (!ids.length) return; ids.forEach((id) => addToCart(id, false)); state.wishlist.clear(); updateWishlistBadge(); renderFullCatalog(); renderFilterStatus(); renderFilteredProducts(); renderWishlistDrawer(); closeWishlistDrawer(); openCartDrawer(); savePersistedState(); });
+        dom.wishlistMoveAllBtn?.addEventListener('click', () => { const ids = Array.from(state.wishlist); if (!ids.length) return; ids.forEach((id) => { state.wishlist.delete(id); addToCart(id, false); }); renderWishlistDrawer(); renderFullCatalog(); renderFilteredProducts(); closeWishlistDrawer(); openCartDrawer(); savePersistedState(); });
         dom.cartOpenBtn?.addEventListener('click', openCartDrawer);
         dom.cartCloseBtn?.addEventListener('click', closeCartDrawer);
         dom.cartBackdrop?.addEventListener('click', closeCartDrawer);
@@ -1628,87 +1647,112 @@
         dom.detailBackdrop?.addEventListener('click', closeProductDetail);
         dom.detailPrevImgBtn?.addEventListener('click', () => { state.detailImageIndex -= 1; renderDetailMedia(); });
         dom.detailNextImgBtn?.addEventListener('click', () => { state.detailImageIndex += 1; renderDetailMedia(); });
-        dom.detailAddCartBtn?.addEventListener('click', () => { if (state.detailProductId !== null) { const id = state.detailProductId; closeProductDetail(); addToCart(id, true); } });
+        dom.detailAddCartBtn?.addEventListener('click', () => { if (state.detailProductId !== null) { addToCart(state.detailProductId, true); closeProductDetail(); } });
         dom.adminOpenBtn?.addEventListener('click', openAdminModal);
         dom.adminCloseBtn?.addEventListener('click', closeAdminModal);
         dom.adminLockCloseBtn?.addEventListener('click', closeAdminModal);
-        dom.adminBackdrop?.addEventListener('click', closeAdminModal);
         document.getElementById('admin-cancel-btn')?.addEventListener('click', closeAdminModal);
-        dom.adminCancelEditBtn?.addEventListener('click', resetCatalogForm);
+        dom.adminBackdrop?.addEventListener('click', closeAdminModal);
+        dom.adminLockNowBtn?.addEventListener('click', () => { state.adminUnlocked = false; syncAdminLockState(); showToast('Sesión de administrador cerrada'); });
+        dom.adminUnlockForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if ((dom.adminUnlockInput?.value || '') === state.adminPassword) { state.adminUnlocked = true; dom.adminUnlockError?.classList.add('hidden'); syncAdminLockState(); showToast('Panel de administrador desbloqueado'); }
+          else { dom.adminUnlockError?.classList.remove('hidden'); dom.adminUnlockInput?.select(); }
+        });
+        document.querySelectorAll('.admin-tab-btn').forEach((btn) => btn.addEventListener('click', () => setAdminTab(btn.getAttribute('data-admin-tab'))));
         dom.adminProdCategory?.addEventListener('change', syncCustomCategoryInput);
-        dom.adminLockNowBtn?.addEventListener('click', () => { state.adminUnlocked = false; resetCatalogForm(); syncAdminLockState(); showToast('Sesión cerrada'); });
-        document.querySelectorAll('.admin-tab-btn').forEach((btn) => btn.addEventListener('click', () => { const tab = btn.getAttribute('data-admin-tab'); if (tab) setAdminTab(tab); }));
-        syncCatCropPreview = setupProductCropEditor({ crop: draftCatCrop, hiddenInputId: 'admin-prod-image', imgId: 'admin-front-preview-img', placeholderId: 'admin-front-placeholder', zoomInputId: 'admin-cat-zoom-input', zoomValId: 'admin-cat-zoom-value', normalBtnId: 'cat-normal-size-btn', resetBtnId: 'admin-cat-crop-reset-btn', leftBtnId: 'cat-move-left-btn', rightBtnId: 'cat-move-right-btn', upBtnId: 'cat-move-up-btn', downBtnId: 'cat-move-down-btn' });
-        syncColCropPreview = setupProductCropEditor({ crop: draftColCrop, hiddenInputId: 'admin-col-prod-image', imgId: 'admin-col-front-preview-img', placeholderId: 'admin-col-front-placeholder', zoomInputId: 'admin-col-zoom-input', zoomValId: 'admin-col-zoom-value', normalBtnId: 'col-normal-size-btn', resetBtnId: 'admin-col-crop-reset-btn', leftBtnId: 'col-move-left-btn', rightBtnId: 'col-move-right-btn', upBtnId: 'col-move-up-btn', downBtnId: 'col-move-down-btn' });
+        dom.adminCancelEditBtn?.addEventListener('click', resetCatalogForm);
         bindFrontPhotoUploader(dom.adminAddFrontPhotoBtn, dom.adminProdFrontFile, dom.adminFrontDropzone, dom.adminProdImage, dom.adminFrontPreviewBox, dom.adminFrontPhotoStatus, 'IMG');
         bindFrontPhotoUploader(dom.adminColAddFrontBtn, dom.adminColFrontFile, dom.adminColFrontDropzone, dom.adminColProdImage, dom.adminColFrontPreviewBox, dom.adminColFrontPhotoStatus, 'IMG');
+        syncCatCropPreview = setupProductCropEditor({ crop: draftCatCrop, hiddenInputId: 'admin-prod-image', imgId: 'admin-front-preview-img', placeholderId: 'admin-front-placeholder', zoomInputId: 'admin-cat-zoom-input', zoomValId: 'admin-cat-zoom-value', normalBtnId: 'cat-normal-size-btn', leftBtnId: 'cat-move-left-btn', rightBtnId: 'cat-move-right-btn', upBtnId: 'cat-move-up-btn', downBtnId: 'cat-move-down-btn', resetBtnId: 'admin-cat-crop-reset-btn' });
+        syncColCropPreview = setupProductCropEditor({ crop: draftColCrop, hiddenInputId: 'admin-col-prod-image', imgId: 'admin-col-front-preview-img', placeholderId: 'admin-col-front-placeholder', zoomInputId: 'admin-col-zoom-input', zoomValId: 'admin-col-zoom-value', normalBtnId: 'col-normal-size-btn', leftBtnId: 'col-move-left-btn', rightBtnId: 'col-move-right-btn', upBtnId: 'col-move-up-btn', downBtnId: 'col-move-down-btn', resetBtnId: 'admin-col-crop-reset-btn' });
         dom.adminAddExtraMediaBtn?.addEventListener('click', () => dom.adminProdExtraFiles?.click());
-        dom.adminExtraDropzone?.addEventListener('click', () => dom.adminProdExtraFiles?.click());
+        dom.adminExtraDropzone?.addEventListener('click', (e) => { if (e.target !== dom.adminAddExtraMediaBtn && !dom.adminAddExtraMediaBtn?.contains(e.target)) dom.adminProdExtraFiles?.click(); });
+        dom.adminProdExtraFiles?.addEventListener('change', (e) => { readFilesAsDataUrls(e.target.files, (urls) => { state.catalogExtraMedia.push(...urls); renderCatalogExtraPreview(); }); e.target.value = ''; });
         ['dragenter', 'dragover'].forEach((evName) => dom.adminExtraDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminExtraDropzone.classList.add('border-indigo-400', 'bg-indigo-500/10'); }));
         ['dragleave', 'drop'].forEach((evName) => dom.adminExtraDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminExtraDropzone.classList.remove('border-indigo-400', 'bg-indigo-500/10'); }));
-        dom.adminExtraDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) readFilesAsDataUrls(e.dataTransfer.files, (urls) => { state.catalogExtraMedia.push(...urls); renderCatalogExtraPreview(); }); });
-        dom.adminProdExtraFiles?.addEventListener('change', (e) => { readFilesAsDataUrls(e.target.files, (urls) => { state.catalogExtraMedia.push(...urls); renderCatalogExtraPreview(); }); e.target.value = ''; });
+        dom.adminExtraDropzone?.addEventListener('drop', (e) => readFilesAsDataUrls(e.dataTransfer?.files, (urls) => { state.catalogExtraMedia.push(...urls); renderCatalogExtraPreview(); }));
         dom.adminColAddExtraBtn?.addEventListener('click', () => dom.adminColExtraFiles?.click());
-        dom.adminColExtraDropzone?.addEventListener('click', () => dom.adminColExtraFiles?.click());
+        dom.adminColExtraDropzone?.addEventListener('click', (e) => { if (e.target !== dom.adminColAddExtraBtn && !dom.adminColAddExtraBtn?.contains(e.target)) dom.adminColExtraFiles?.click(); });
+        dom.adminColExtraFiles?.addEventListener('change', (e) => { readFilesAsDataUrls(e.target.files, (urls) => { state.collectionExtraMedia.push(...urls); renderCollectionExtraPreview(); }); e.target.value = ''; });
         ['dragenter', 'dragover'].forEach((evName) => dom.adminColExtraDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminColExtraDropzone.classList.add('border-indigo-400', 'bg-indigo-500/10'); }));
         ['dragleave', 'drop'].forEach((evName) => dom.adminColExtraDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminColExtraDropzone.classList.remove('border-indigo-400', 'bg-indigo-500/10'); }));
-        dom.adminColExtraDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) readFilesAsDataUrls(e.dataTransfer.files, (urls) => { state.collectionExtraMedia.push(...urls); renderCollectionExtraPreview(); }); });
-        dom.adminColExtraFiles?.addEventListener('change', (e) => { readFilesAsDataUrls(e.target.files, (urls) => { state.collectionExtraMedia.push(...urls); renderCollectionExtraPreview(); }); e.target.value = ''; });
-        dom.adminUnlockForm?.addEventListener('submit', (e) => { e.preventDefault(); if ((dom.adminUnlockInput?.value || '').trim() === state.adminPassword) { state.adminUnlocked = true; dom.adminUnlockError?.classList.add('hidden'); syncAdminLockState(); } else dom.adminUnlockError?.classList.remove('hidden'); });
+        dom.adminColExtraDropzone?.addEventListener('drop', (e) => readFilesAsDataUrls(e.dataTransfer?.files, (urls) => { state.collectionExtraMedia.push(...urls); renderCollectionExtraPreview(); }));
         document.getElementById('admin-add-product-form')?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = (dom.adminProdName?.value || '').trim(), price = parseFloat(dom.adminProdPrice?.value || '0');
-          let category = dom.adminProdCategory?.value || 'tops';
-          if (category === 'other') {
-            const customLabel = (dom.adminProdCustomCategory?.value || '').trim();
-            if (!customLabel) { showToast('Escribí el nombre de la nueva categoría'); dom.adminProdCustomCategory?.focus(); return; }
-            category = customLabel.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `cat-${Date.now()}`;
-            CATEGORY_LABELS[category] = customLabel;
+          const name = (dom.adminProdName?.value || '').trim(), price = Number(dom.adminProdPrice?.value), selectedCat = dom.adminProdCategory?.value || 'tops', customCatLabel = (dom.adminProdCustomCategory?.value || '').trim(), gender = dom.adminProdGender?.value || 'unisex', image = (dom.adminProdImage?.value || '').trim(), description = (dom.adminProdDesc?.value || '').trim(), essential = Boolean(document.getElementById('admin-prod-essential')?.checked), soldOut = Boolean(document.getElementById('admin-prod-soldout')?.checked);
+          let category = selectedCat;
+          if (selectedCat === 'other') {
+            if (!customCatLabel) { showToast('Escribí el nombre de la nueva categoría'); dom.adminProdCustomCategory?.focus(); return; }
+            category = customCatLabel.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `cat-${Date.now()}`;
+            CATEGORY_LABELS[category] = customCatLabel;
           }
-          const gender = dom.adminProdGender?.value || 'unisex', image = (dom.adminProdImage?.value || '').trim(), description = (dom.adminProdDesc?.value || '').trim(), essential = Boolean(document.getElementById('admin-prod-essential')?.checked);
-          if (!name || price <= 0) return;
-          if (!image) { showToast('Añadí una foto principal de la prenda'); return; }
+          if (!name || !price || !image) { showToast('Completá el nombre, precio y subí una foto'); return; }
           const gallery = [image, ...state.catalogExtraMedia];
           if (state.editingProductId !== null) {
             const target = PRODUCTS.find((p) => p.id === state.editingProductId);
-            if (target) { target.name = name; target.price = price; target.category = category; target.gender = gender; target.image = image; target.gallery = gallery; target.essential = essential; target.description = description || target.description; target.cropX = draftCatCrop.cropX; target.cropY = draftCatCrop.cropY; target.zoom = draftCatCrop.zoom; target.normalSize = Boolean(draftCatCrop.normalSize); showToast(`Actualizaste "${name}"`); }
+            if (target) { target.name = name; target.price = price; target.category = category; target.gender = gender; target.image = image; target.gallery = gallery; target.description = description || target.description; target.essential = essential; target.soldOut = soldOut; target.cropX = draftCatCrop.cropX; target.cropY = draftCatCrop.cropY; target.zoom = draftCatCrop.zoom; target.normalSize = Boolean(draftCatCrop.normalSize); showToast(`Prenda "${name}" actualizada`); }
           } else {
-            PRODUCTS.unshift({ id: PRODUCTS.reduce((maxId, p) => Math.max(maxId, p.id), 0) + 1, name, category, gender, price, essential, image, gallery, cropX: draftCatCrop.cropX, cropY: draftCatCrop.cropY, zoom: draftCatCrop.zoom, normalSize: Boolean(draftCatCrop.normalSize), description: description || 'Nueva incorporación exclusiva de temporada.' });
+            const nextId = PRODUCTS.reduce((maxId, p) => Math.max(maxId, p.id), 0) + 1;
+            PRODUCTS.unshift({ id: nextId, name, category, gender, price, essential, soldOut, image, gallery, cropX: draftCatCrop.cropX, cropY: draftCatCrop.cropY, zoom: draftCatCrop.zoom, normalSize: Boolean(draftCatCrop.normalSize), description: description || 'Prenda agregada desde el catálogo.' });
             showToast(`Agregaste "${name}" al catálogo`);
           }
           resetCatalogForm(); renderCatalogCategoryFilters(); renderFullCatalog(); renderFilteredProducts(); renderAdminCatalogTab(); savePersistedState();
         });
         dom.adminCollectionForm?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const title = (dom.adminColTitle?.value || '').trim(), buttonText = (dom.adminColBtn?.value || '').trim(), description = (dom.adminColDesc?.value || '').trim();
-          if (title) state.collectionBanner.title = title; if (buttonText) state.collectionBanner.buttonText = buttonText; if (description) state.collectionBanner.description = description;
+          state.collectionBanner.title = (dom.adminColTitle?.value || '').trim() || 'TENDENCIAS DE LA TEMPORADA';
+          state.collectionBanner.buttonText = (dom.adminColBtn?.value || '').trim() || 'Ver Básicos';
+          state.collectionBanner.description = (dom.adminColDesc?.value || '').trim() || state.collectionBanner.description;
           renderCollectionBanner();
-          const prodName = (dom.adminColProdName?.value || '').trim(), prodPrice = parseFloat(dom.adminColPrice?.value || '0'), prodImage = (dom.adminColProdImage?.value || '').trim(), targetCol = dom.adminColTarget?.value || 'essentials';
-          if (prodName && prodPrice > 0 && prodImage) {
-            PRODUCTS.unshift({ id: PRODUCTS.reduce((maxId, p) => Math.max(maxId, p.id), 0) + 1, name: prodName, category: targetCol === 'essentials' ? 'tops' : targetCol, gender: 'unisex', price: prodPrice, essential: true, image: prodImage, gallery: [prodImage, ...state.collectionExtraMedia], cropX: draftColCrop.cropX, cropY: draftColCrop.cropY, zoom: draftColCrop.zoom, normalSize: Boolean(draftColCrop.normalSize), description: description || 'Prenda destacada de colección personalizada.' });
-            if (dom.adminColProdName) dom.adminColProdName.value = ''; if (dom.adminColPrice) dom.adminColPrice.value = ''; if (dom.adminColProdImage) dom.adminColProdImage.value = '';
+          const newName = (dom.adminColProdName?.value || '').trim(), newPrice = Number(dom.adminColPrice?.value), newImage = (dom.adminColProdImage?.value || '').trim(), targetCol = dom.adminColTarget?.value || 'essentials';
+          if (newName && newPrice > 0 && newImage) {
+            const nextId = PRODUCTS.reduce((maxId, p) => Math.max(maxId, p.id), 0) + 1;
+            const targetCategory = targetCol === 'essentials' ? 'tops' : targetCol;
+            PRODUCTS.unshift({ id: nextId, name: newName, category: targetCategory, gender: 'unisex', price: newPrice, essential: targetCol === 'essentials', image: newImage, gallery: [newImage, ...state.collectionExtraMedia], cropX: draftColCrop.cropX, cropY: draftColCrop.cropY, zoom: draftColCrop.zoom, normalSize: Boolean(draftColCrop.normalSize), description: 'Artículo destacado agregado desde Colección Personalizada.' });
+            if (dom.adminColProdName) dom.adminColProdName.value = ''; if (dom.adminColPrice) dom.adminColPrice.value = ''; if (dom.adminColProdImage) dom.adminColProdImage.value = ''; state.collectionExtraMedia = [];
             draftColCrop.cropX = 50; draftColCrop.cropY = 20; draftColCrop.zoom = 1; draftColCrop.normalSize = false;
-            state.collectionExtraMedia = []; renderFrontPhotoPreview(dom.adminColProdImage, dom.adminColFrontPreviewBox, dom.adminColFrontPhotoStatus, 'IMG'); renderCollectionExtraPreview(); renderFullCatalog(); renderFilteredProducts(); renderAdminCollectionTab(); savePersistedState(); showToast(`Prenda "${prodName}" agregada a la colección`); return;
+            renderFrontPhotoPreview(dom.adminColProdImage, dom.adminColFrontPreviewBox, dom.adminColFrontPhotoStatus, 'IMG'); renderCollectionExtraPreview(); renderFullCatalog(); renderFilteredProducts(); renderAdminCollectionTab(); showToast(`Colección guardada y "${newName}" agregado`);
+          } else showToast('Colección personalizada guardada');
+          savePersistedState();
+        });
+        const nudgeEssCrop = (dx, dy) => { const target = getActiveEssCropEditingTarget(); if (target.normalSize) target.normalSize = false; target.cropX = Math.max(0, Math.min(100, (typeof target.cropX === 'number' ? target.cropX : 50) + dx)); target.cropY = Math.max(0, Math.min(100, (typeof target.cropY === 'number' ? target.cropY : 20) + dy)); syncEssPreview(); if (editingEssSlideIndex !== null) { renderEssentialsSlide(); savePersistedState(); } };
+        dom.essMoveLeftBtn?.addEventListener('click', () => nudgeEssCrop(-8, 0)); dom.essMoveRightBtn?.addEventListener('click', () => nudgeEssCrop(8, 0)); dom.essMoveUpBtn?.addEventListener('click', () => nudgeEssCrop(0, -8)); dom.essMoveDownBtn?.addEventListener('click', () => nudgeEssCrop(0, 8));
+        dom.essNormalSizeBtn?.addEventListener('click', () => { const target = getActiveEssCropEditingTarget(); target.normalSize = !target.normalSize; target.cropX = 50; target.cropY = target.normalSize ? 50 : 20; target.zoom = 1; syncEssPreview(); if (editingEssSlideIndex !== null) { renderEssentialsSlide(); savePersistedState(); } });
+        dom.adminEssCropResetBtn?.addEventListener('click', () => { const target = getActiveEssCropEditingTarget(); target.normalSize = false; target.cropX = 50; target.cropY = 20; target.zoom = 1; syncEssPreview(); if (editingEssSlideIndex !== null) { renderEssentialsSlide(); savePersistedState(); } });
+        dom.adminEssZoomInput?.addEventListener('input', (e) => { const target = getActiveEssCropEditingTarget(); if (target.normalSize) target.normalSize = false; target.zoom = Math.max(100, Math.min(180, Number(e.target.value) || 100)) / 100; syncEssPreview(); if (editingEssSlideIndex !== null) { renderEssentialsSlide(); savePersistedState(); } });
+        document.querySelectorAll('.ess-layout-btn').forEach((btn) => btn.addEventListener('click', () => { const layout = btn.getAttribute('data-ess-layout') === 'full' ? 'full' : 'fade'; getActiveEssCropEditingTarget().layout = layout; syncEssPreview(); if (editingEssSlideIndex !== null) { renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); } }));
+        dom.adminEssDropzone?.addEventListener('click', () => dom.adminEssFileInput?.click());
+        dom.adminEssFileInput?.addEventListener('change', (e) => { if (e.target.files?.length) addEssentialsPhotosFromFiles(e.target.files); e.target.value = ''; });
+        ['dragenter', 'dragover'].forEach((evName) => dom.adminEssDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminEssDropzone.classList.add('border-amber-400', 'bg-amber-400/10'); }));
+        ['dragleave', 'drop'].forEach((evName) => dom.adminEssDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminEssDropzone.classList.remove('border-amber-400', 'bg-amber-400/10'); }));
+        dom.adminEssDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) addEssentialsPhotosFromFiles(e.dataTransfer.files); });
+        dom.adminEssentialsForm?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const desc = (dom.adminEssDescInput?.value || '').trim();
+          if (editingEssSlideIndex !== null && ESSENTIALS_SLIDES[editingEssSlideIndex]) {
+            if (desc) ESSENTIALS_SLIDES[editingEssSlideIndex].alt = desc;
+            state.essentialsSlideIndex = editingEssSlideIndex; editingEssSlideIndex = null;
+            if (dom.adminEssDescInput) dom.adminEssDescInput.value = '';
+            renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); showToast('Cambios de la foto de novedades guardados'); return;
           }
-          savePersistedState(); showToast('Colección personalizada actualizada');
+          if (!pendingEssPhotoSrc) { showToast('Primero subí una foto para Novedades'); return; }
+          ESSENTIALS_SLIDES.unshift({ src: pendingEssPhotoSrc, alt: desc || 'Novedades JURISTORE', layout: draftEssCrop.layout, cropX: draftEssCrop.cropX, cropY: draftEssCrop.cropY, zoom: draftEssCrop.zoom, normalSize: Boolean(draftEssCrop.normalSize) });
+          state.essentialsSlideIndex = 0; pendingEssPhotoSrc = ''; draftEssCrop = { layout: draftEssCrop.layout, cropX: 50, cropY: 20, zoom: 1, normalSize: false };
+          if (dom.adminEssDescInput) dom.adminEssDescInput.value = '';
+          renderEssentialsSlide(); renderAdminEssentialsSlides(); startEssentialsAutoPlay(); savePersistedState(); showToast('Foto guardada en Novedades');
         });
         dom.adminContactForm?.addEventListener('submit', (e) => {
           e.preventDefault();
-          state.contactInfo.address = (dom.adminContactAddress?.value || '').trim() || state.contactInfo.address;
-          state.contactInfo.phone = (dom.adminContactPhone?.value || '').trim() || state.contactInfo.phone;
-          state.contactInfo.email = (dom.adminContactEmail?.value || '').trim() || state.contactInfo.email;
-          state.contactInfo.hours = (dom.adminContactHours?.value || '').trim() || state.contactInfo.hours;
-          state.contactInfo.instagram = (dom.adminSocialInstagram?.value || '').trim() || 'https://instagram.com';
-          state.contactInfo.facebook = (dom.adminSocialFacebook?.value || '').trim() || 'https://facebook.com';
-          state.contactInfo.tiktok = (dom.adminSocialTiktok?.value || '').trim() || 'https://tiktok.com';
-          state.contactInfo.whatsapp = (dom.adminSocialWhatsapp?.value || '').trim() || 'https://wa.me/5493885907688';
-          renderContactAndSocials(); savePersistedState(); showToast('Contacto y redes sociales guardados');
+          state.contactInfo = { address: (dom.adminContactAddress?.value || '').trim() || state.contactInfo.address, phone: (dom.adminContactPhone?.value || '').trim() || state.contactInfo.phone, email: (dom.adminContactEmail?.value || '').trim() || state.contactInfo.email, hours: (dom.adminContactHours?.value || '').trim() || state.contactInfo.hours, instagram: (dom.adminSocialInstagram?.value || '').trim() || 'https://instagram.com', facebook: (dom.adminSocialFacebook?.value || '').trim() || 'https://facebook.com', tiktok: (dom.adminSocialTiktok?.value || '').trim() || 'https://tiktok.com', whatsapp: (dom.adminSocialWhatsapp?.value || '').trim() || 'https://wa.me/5493885907688', whatsappMessage: state.contactInfo.whatsappMessage || 'Hola JURISTORE, quisiera hacer una consulta sobre las prendas.' };
+          renderContactAndSocials(); savePersistedState(); showToast('Contacto y redes actualizados');
         });
         dom.adminPasswordForm?.addEventListener('submit', (e) => {
-          e.preventDefault(); const next = (dom.adminPassNew?.value || '').trim(); if (!dom.adminPassFeedback) return;
-          if (next.length < 4) { dom.adminPassFeedback.textContent = 'La nueva clave debe tener al menos 4 caracteres.'; dom.adminPassFeedback.className = 'text-xs font-semibold text-rose-400'; dom.adminPassFeedback.classList.remove('hidden'); return; }
-          state.adminPassword = next; if (dom.adminPassNew) dom.adminPassNew.value = '';
-          dom.adminPassFeedback.textContent = 'Clave actualizada correctamente.'; dom.adminPassFeedback.className = 'text-xs font-semibold text-emerald-400'; dom.adminPassFeedback.classList.remove('hidden');
+          e.preventDefault();
+          const nextPass = (dom.adminPassNew?.value || '').trim();
+          if (nextPass.length < 4) { if (dom.adminPassFeedback) { dom.adminPassFeedback.textContent = 'La clave debe tener al menos 4 caracteres.'; dom.adminPassFeedback.className = 'text-xs font-semibold text-rose-400'; dom.adminPassFeedback.classList.remove('hidden'); } return; }
+          state.adminPassword = nextPass; if (dom.adminPassNew) dom.adminPassNew.value = '';
+          if (dom.adminPassFeedback) { dom.adminPassFeedback.textContent = 'Clave actualizada correctamente.'; dom.adminPassFeedback.className = 'text-xs font-semibold text-emerald-400'; dom.adminPassFeedback.classList.remove('hidden'); }
           savePersistedState(); showToast('Clave de administrador actualizada');
         });
         function addHeroPhotosFromFiles(files) {
@@ -1717,123 +1761,47 @@
             const currentLayout = getActiveHeroCropEditingTarget().layout === 'full' ? 'full' : 'fade';
             editingHeroSlideIndex = null; draftHeroCrop = { layout: currentLayout, cropX: 50, cropY: 20, zoom: 1 }; pendingHeroPhotoSrc = urls[0]; syncHeroFadePreview(pendingHeroPhotoSrc);
             if (urls.length > 1) {
-              const descBase = (dom.adminHeroDescInput?.value || '').trim() || 'Portada JURISTORE';
+              const descBase = (dom.adminHeroDescInput?.value || '').trim() || 'Nueva portada JURISTORE';
               urls.forEach((src, i) => HERO_SLIDES.unshift({ src, alt: `${descBase} ${i + 1}`, layout: currentLayout, cropX: 50, cropY: 20, zoom: 1 }));
               state.heroSlideIndex = 0; pendingHeroPhotoSrc = ''; if (dom.adminHeroDescInput) dom.adminHeroDescInput.value = '';
               renderHeroSlide(); renderAdminHeroTab(); startHeroAutoPlay(); savePersistedState(); showToast(`Agregaste ${urls.length} fotos a la portada`);
             }
           });
         }
-        function nudgeHeroCrop(dx, dy) {
-          const target = getActiveHeroCropEditingTarget(); 
-          target.cropX = Math.max(0, Math.min(100, (typeof target.cropX === 'number' ? target.cropX : 50) + dx));
-          target.cropY = Math.max(0, Math.min(100, (typeof target.cropY === 'number' ? target.cropY : 20) + dy));
-          syncHeroFadePreview();
-          if (editingHeroSlideIndex !== null) { renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); }
-        }
-        document.querySelectorAll('.hero-layout-btn').forEach((btn) => btn.addEventListener('click', () => {
-          const nextLayout = btn.getAttribute('data-hero-layout') === 'full' ? 'full' : 'fade', target = getActiveHeroCropEditingTarget(); target.layout = nextLayout; syncHeroFadePreview();
-          if (editingHeroSlideIndex !== null) { renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); showToast(nextLayout === 'full' ? 'Portada en fondo completo' : 'Portada con difuminado lateral'); }
-        }));
-        dom.heroMoveLeftBtn?.addEventListener('click', () => nudgeHeroCrop(-8, 0));
-        dom.heroMoveRightBtn?.addEventListener('click', () => nudgeHeroCrop(8, 0));
-        dom.heroMoveUpBtn?.addEventListener('click', () => nudgeHeroCrop(0, -8));
-        dom.heroMoveDownBtn?.addEventListener('click', () => nudgeHeroCrop(0, 8));
-        dom.heroNormalSizeBtn?.addEventListener('click', () => {
-          const target = getActiveHeroCropEditingTarget(), nextNormal = !Boolean(target.normalSize);
-          target.normalSize = nextNormal; target.cropX = 50; target.cropY = nextNormal ? 50 : 20; syncHeroFadePreview();
-          if (editingHeroSlideIndex !== null) { renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); }
-          showToast(nextNormal ? 'Imagen ajustada a su tamaño normal' : 'Encuadre de relleno restaurado');
-        });
-        dom.adminHeroZoomInput?.addEventListener('input', () => {
-          const target = getActiveHeroCropEditingTarget();  target.zoom = Math.max(100, Math.min(180, Number(dom.adminHeroZoomInput.value) || 100)) / 100; syncHeroFadePreview();
-          if (editingHeroSlideIndex !== null) { renderHeroSlide(); savePersistedState(); }
-        });
-        dom.adminHeroCropResetBtn?.addEventListener('click', () => {
-          const target = getActiveHeroCropEditingTarget();  target.cropX = 50; target.cropY = 20; target.zoom = 1; syncHeroFadePreview();
-          if (editingHeroSlideIndex !== null) { renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); }
-          showToast('Encuadre de imagen centrado');
-        });
+        const nudgeHeroCrop = (dx, dy) => { const target = getActiveHeroCropEditingTarget(); if (target.normalSize) target.normalSize = false; target.cropX = Math.max(0, Math.min(100, (typeof target.cropX === 'number' ? target.cropX : 50) + dx)); target.cropY = Math.max(0, Math.min(100, (typeof target.cropY === 'number' ? target.cropY : 20) + dy)); syncHeroFadePreview(); if (editingHeroSlideIndex !== null) { renderHeroSlide(); savePersistedState(); } };
+        dom.heroMoveLeftBtn?.addEventListener('click', () => nudgeHeroCrop(-8, 0)); dom.heroMoveRightBtn?.addEventListener('click', () => nudgeHeroCrop(8, 0)); dom.heroMoveUpBtn?.addEventListener('click', () => nudgeHeroCrop(0, -8)); dom.heroMoveDownBtn?.addEventListener('click', () => nudgeHeroCrop(0, 8));
+        dom.heroNormalSizeBtn?.addEventListener('click', () => { const target = getActiveHeroCropEditingTarget(); target.normalSize = !target.normalSize; target.cropX = 50; target.cropY = target.normalSize ? 50 : 20; target.zoom = 1; syncHeroFadePreview(); if (editingHeroSlideIndex !== null) { renderHeroSlide(); savePersistedState(); } });
+        dom.adminHeroCropResetBtn?.addEventListener('click', () => { const target = getActiveHeroCropEditingTarget(); target.normalSize = false; target.cropX = 50; target.cropY = 20; target.zoom = 1; syncHeroFadePreview(); if (editingHeroSlideIndex !== null) { renderHeroSlide(); savePersistedState(); } });
+        dom.adminHeroZoomInput?.addEventListener('input', (e) => { const target = getActiveHeroCropEditingTarget(); if (target.normalSize) target.normalSize = false; target.zoom = Math.max(100, Math.min(180, Number(e.target.value) || 100)) / 100; syncHeroFadePreview(); if (editingHeroSlideIndex !== null) { renderHeroSlide(); savePersistedState(); } });
+        document.querySelectorAll('.hero-layout-btn').forEach((btn) => btn.addEventListener('click', () => { const layout = btn.getAttribute('data-hero-layout') === 'full' ? 'full' : 'fade'; getActiveHeroCropEditingTarget().layout = layout; syncHeroFadePreview(); if (editingHeroSlideIndex !== null) { renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); } }));
         dom.adminHeroAddPhotoBtn?.addEventListener('click', () => dom.adminHeroFileInput?.click());
         dom.adminHeroDropzone?.addEventListener('click', () => dom.adminHeroFileInput?.click());
-        ['dragenter', 'dragover'].forEach((evName) => dom.adminHeroDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminHeroDropzone.classList.add('border-amber-400', 'bg-white/10'); }));
-        ['dragleave', 'drop'].forEach((evName) => dom.adminHeroDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminHeroDropzone.classList.remove('border-amber-400', 'bg-white/10'); }));
-        dom.adminHeroDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) addHeroPhotosFromFiles(e.dataTransfer.files); });
         dom.adminHeroFileInput?.addEventListener('change', (e) => { if (e.target.files?.length) addHeroPhotosFromFiles(e.target.files); e.target.value = ''; });
+        ['dragenter', 'dragover'].forEach((evName) => dom.adminHeroDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminHeroDropzone.classList.add('border-amber-400', 'bg-amber-400/10'); }));
+        ['dragleave', 'drop'].forEach((evName) => dom.adminHeroDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminHeroDropzone.classList.remove('border-amber-400', 'bg-amber-400/10'); }));
+        dom.adminHeroDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) addHeroPhotosFromFiles(e.dataTransfer.files); });
         dom.adminHeroForm?.addEventListener('submit', (e) => {
           e.preventDefault();
-          const desc = (dom.adminHeroDescInput?.value || '').trim(), chosenSrc = pendingHeroPhotoSrc;
+          const desc = (dom.adminHeroDescInput?.value || '').trim();
           if (editingHeroSlideIndex !== null && HERO_SLIDES[editingHeroSlideIndex]) {
             if (desc) HERO_SLIDES[editingHeroSlideIndex].alt = desc;
-            if (chosenSrc) HERO_SLIDES[editingHeroSlideIndex].src = chosenSrc;
-            state.heroSlideIndex = editingHeroSlideIndex; editingHeroSlideIndex = null; pendingHeroPhotoSrc = ''; if (dom.adminHeroDescInput) dom.adminHeroDescInput.value = '';
-            renderHeroSlide(); renderAdminHeroTab(); startHeroAutoPlay(); savePersistedState(); showToast('Cambios guardados en la portada'); return;
+            state.heroSlideIndex = editingHeroSlideIndex; editingHeroSlideIndex = null;
+            if (dom.adminHeroDescInput) dom.adminHeroDescInput.value = '';
+            renderHeroSlide(); renderAdminHeroTab(); savePersistedState(); showToast('Cambios de la foto guardados'); return;
           }
-          if (!chosenSrc) { showToast('Seleccioná una foto para agregar a la portada'); return; }
-          HERO_SLIDES.unshift({ src: chosenSrc, alt: desc || `Portada JURISTORE ${HERO_SLIDES.length + 1}`, layout: draftHeroCrop.layout === 'full' ? 'full' : 'fade', normalSize: Boolean(draftHeroCrop.normalSize), cropX: draftHeroCrop.cropX, cropY: draftHeroCrop.cropY, zoom: draftHeroCrop.zoom });
-          state.heroSlideIndex = 0; pendingHeroPhotoSrc = ''; draftHeroCrop = { layout: draftHeroCrop.layout === 'full' ? 'full' : 'fade', normalSize: false, cropX: 50, cropY: 20, zoom: 1 }; if (dom.adminHeroDescInput) dom.adminHeroDescInput.value = '';
-          renderHeroSlide(); renderAdminHeroTab(); startHeroAutoPlay(); savePersistedState(); showToast('Foto guardada en la portada inicial');
-        });
-        function nudgeEssCrop(dx, dy) {
-          const target = getActiveEssCropEditingTarget(); 
-          target.cropX = Math.max(0, Math.min(100, (typeof target.cropX === 'number' ? target.cropX : 50) + dx));
-          target.cropY = Math.max(0, Math.min(100, (typeof target.cropY === 'number' ? target.cropY : 20) + dy));
-          syncEssPreview();
-          if (editingEssSlideIndex !== null) { renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); }
-        }
-        document.querySelectorAll('.ess-layout-btn').forEach((btn) => btn.addEventListener('click', () => {
-          const nextLayout = btn.getAttribute('data-ess-layout') === 'full' ? 'full' : 'fade', target = getActiveEssCropEditingTarget(); target.layout = nextLayout; syncEssPreview();
-          if (editingEssSlideIndex !== null) { renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); showToast(nextLayout === 'full' ? 'Novedades en fondo completo' : 'Novedades con difuminado lateral'); }
-        }));
-        dom.essMoveLeftBtn?.addEventListener('click', () => nudgeEssCrop(-8, 0));
-        dom.essMoveRightBtn?.addEventListener('click', () => nudgeEssCrop(8, 0));
-        dom.essMoveUpBtn?.addEventListener('click', () => nudgeEssCrop(0, -8));
-        dom.essMoveDownBtn?.addEventListener('click', () => nudgeEssCrop(0, 8));
-        dom.essNormalSizeBtn?.addEventListener('click', () => {
-          const target = getActiveEssCropEditingTarget(), nextNormal = !Boolean(target.normalSize);
-          target.normalSize = nextNormal; target.cropX = 50; target.cropY = nextNormal ? 50 : 20; syncEssPreview();
-          if (editingEssSlideIndex !== null) { renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); }
-          showToast(nextNormal ? 'Imagen ajustada a su tamaño normal' : 'Encuadre de relleno restaurado');
-        });
-        dom.adminEssZoomInput?.addEventListener('input', () => {
-          const target = getActiveEssCropEditingTarget();  target.zoom = Math.max(100, Math.min(180, Number(dom.adminEssZoomInput.value) || 100)) / 100; syncEssPreview();
-          if (editingEssSlideIndex !== null) { renderEssentialsSlide(); savePersistedState(); }
-        });
-        dom.adminEssCropResetBtn?.addEventListener('click', () => {
-          const target = getActiveEssCropEditingTarget();  target.cropX = 50; target.cropY = 20; target.zoom = 1; syncEssPreview();
-          if (editingEssSlideIndex !== null) { renderEssentialsSlide(); renderAdminEssentialsSlides(); savePersistedState(); }
-          showToast('Encuadre de imagen centrado');
-        });
-        dom.adminEssDropzone?.addEventListener('click', () => dom.adminEssFileInput?.click());
-        ['dragenter', 'dragover'].forEach((evName) => dom.adminEssDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminEssDropzone.classList.add('border-amber-400', 'bg-white/10'); }));
-        ['dragleave', 'drop'].forEach((evName) => dom.adminEssDropzone?.addEventListener(evName, (e) => { e.preventDefault(); dom.adminEssDropzone.classList.remove('border-amber-400', 'bg-white/10'); }));
-        dom.adminEssDropzone?.addEventListener('drop', (e) => { if (e.dataTransfer?.files?.length) addEssentialsPhotosFromFiles(e.dataTransfer.files); });
-        dom.adminEssFileInput?.addEventListener('change', (e) => { if (e.target.files?.length) addEssentialsPhotosFromFiles(e.target.files); e.target.value = ''; });
-        dom.adminEssentialsForm?.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const desc = (dom.adminEssDescInput?.value || '').trim(), chosenSrc = pendingEssPhotoSrc;
-          if (editingEssSlideIndex !== null && ESSENTIALS_SLIDES[editingEssSlideIndex]) {
-            if (desc) ESSENTIALS_SLIDES[editingEssSlideIndex].alt = desc;
-            if (chosenSrc) ESSENTIALS_SLIDES[editingEssSlideIndex].src = chosenSrc;
-            state.essentialsSlideIndex = editingEssSlideIndex; editingEssSlideIndex = null; pendingEssPhotoSrc = ''; if (dom.adminEssDescInput) dom.adminEssDescInput.value = '';
-            renderEssentialsSlide(); renderAdminEssentialsSlides(); startEssentialsAutoPlay(); savePersistedState(); showToast('Cambios guardados en Novedades'); return;
-          }
-          if (!chosenSrc) { showToast('Seleccioná una foto para agregar a Novedades'); return; }
-          ESSENTIALS_SLIDES.unshift({ src: chosenSrc, alt: desc || `Novedades JURISTORE ${ESSENTIALS_SLIDES.length + 1}`, layout: draftEssCrop.layout === 'full' ? 'full' : 'fade', normalSize: Boolean(draftEssCrop.normalSize), cropX: draftEssCrop.cropX, cropY: draftEssCrop.cropY, zoom: draftEssCrop.zoom });
-          state.essentialsSlideIndex = 0; pendingEssPhotoSrc = ''; draftEssCrop = { layout: draftEssCrop.layout === 'full' ? 'full' : 'fade', normalSize: false, cropX: 50, cropY: 20, zoom: 1 }; if (dom.adminEssDescInput) dom.adminEssDescInput.value = '';
-          renderEssentialsSlide(); renderAdminEssentialsSlides(); startEssentialsAutoPlay(); savePersistedState(); showToast('Foto guardada en Novedades');
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') { closeCartDrawer(); closeWishlistDrawer(); closeProductDetail(); closeAdminModal(); }
-          else if (!dom.detailModal?.classList.contains('hidden')) { if (e.key === 'ArrowLeft') { state.detailImageIndex -= 1; renderDetailMedia(); } else if (e.key === 'ArrowRight') { state.detailImageIndex += 1; renderDetailMedia(); } }
+          if (!pendingHeroPhotoSrc) { showToast('Primero subí una foto para la portada'); return; }
+          HERO_SLIDES.unshift({ src: pendingHeroPhotoSrc, alt: desc || 'Portada JURISTORE', layout: draftHeroCrop.layout, cropX: draftHeroCrop.cropX, cropY: draftHeroCrop.cropY, zoom: draftHeroCrop.zoom, normalSize: Boolean(draftHeroCrop.normalSize) });
+          state.heroSlideIndex = 0; pendingHeroPhotoSrc = ''; draftHeroCrop = { layout: draftHeroCrop.layout, cropX: 50, cropY: 20, zoom: 1, normalSize: false };
+          if (dom.adminHeroDescInput) dom.adminHeroDescInput.value = '';
+          renderHeroSlide(); renderAdminHeroTab(); startHeroAutoPlay(); savePersistedState(); showToast('Foto guardada en la Portada');
         });
         window.addEventListener('scroll', updateActiveNavIndicator, { passive: true });
-        window.addEventListener('resize', updateActiveNavIndicator);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeProductDetail(); closeCartDrawer(); closeWishlistDrawer(); closeAdminModal(); } });
       }
       function init() {
-        loadPersistedState(); renderHeroSlide(); renderEssentialsSlide(); renderCollectionBanner(); renderContactAndSocials();
+        loadPersistedState(); renderHeroSlide(); renderEssentialsSlide(); startHeroAutoPlay(); startEssentialsAutoPlay();
         renderCategoryCarousel(); renderFilterStatus(); renderFilteredProducts(); renderCatalogCategoryFilters(); renderFullCatalog();
-        updateWishlistBadge(); renderCart(); bindEvents(); startHeroAutoPlay(); startEssentialsAutoPlay(); updateActiveNavIndicator();
+        renderCollectionBanner(); renderContactAndSocials(); updateWishlistBadge(); renderCart(); bindEvents(); updateActiveNavIndicator();
       }
       init();
     })();
